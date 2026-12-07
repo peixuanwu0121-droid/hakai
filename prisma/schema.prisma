@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  email           String         @unique
+  name            String?
+  dialect         String         @default("sixian")
+  reminderTime    String         @default("08:30")
+  streakCount     Int            @default(0)
+  totalXp         Int            @default(0)
+  lastPracticeDate DateTime?
+  progress        UserProgress[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model LessonCard {
+  id             String         @id @default(cuid())
+  category       String
+  title          String
+  hakkaText      String
+  pinyin         String
+  mandarinText   String
+  audioUrl       String?
+  vocabularyJson Json
+  progress       UserProgress[]
+  createdAt      DateTime       @default(now())
+}
+
+model MediaContent {
+  id        String   @id @default(cuid())
+  title     String
+  artist    String
+  youtubeId String
+  lyricsJson Json
+  createdAt DateTime @default(now())
+}
+
+model UserProgress {
+  id          String     @id @default(cuid())
+  userId      String
+  cardId      String
+  completedAt DateTime   @default(now())
+  score       Int        @default(0)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card        LessonCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  @@unique([userId, cardId, completedAt])
+  @@index([userId, completedAt])
+}
+

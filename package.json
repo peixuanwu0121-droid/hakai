@@ -4,29 +4,30 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npx prisma generate && npx prisma db push && next build",
-    "start": "npx prisma db seed && next start",
+    "build": "npx prisma generate --schema=./prisma/schema.prisma && npx prisma db push --schema=./prisma/schema.prisma && next build",
+    "start": "tsx prisma/seed.ts && next start",
     "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:seed": "prisma db seed"
+    "db:push": "prisma db push --schema=./prisma/schema.prisma",
+    "db:seed": "prisma db seed --schema=./prisma/schema.prisma"
   },
-  "prisma": { "seed": "tsx prisma/seed.ts" },
+  "prisma": { "schema": "prisma/schema.prisma", "seed": "tsx prisma/seed.ts" },
   "dependencies": {
     "@prisma/client": "^5.22.0",
     "lucide-react": "^0.468.0",
-    "next": "14.2.21",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "next": "15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsx": "^4.19.2"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "prisma": "^5.22.0",
-    "tsx": "^4.19.2",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2"
   }
 }
+
